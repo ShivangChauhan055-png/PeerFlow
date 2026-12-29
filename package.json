@@ -1,0 +1,44 @@
+{
+  "name": "peerflow",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build:protocol": "npm run build -w @peerflow/protocol",
+    "build:web": "npm run build:protocol && npm run build -w @peerflow/web",
+    "build:signaling": "npm run build:protocol && npm run build -w @peerflow/signaling",
+    "start:signaling": "npm start -w @peerflow/signaling",
+    "build": "npm run build:signaling && npm run build -w @peerflow/web",
+    "dev": "npm run build:protocol && concurrently -k \"npm run dev -w @peerflow/signaling\" \"npm run dev -w @peerflow/web\"",
+    "lint": "eslint apps packages tests *.ts",
+    "typecheck": "npm run build:protocol && tsc --noEmit",
+    "test": "npm run build:protocol && vitest run tests/unit",
+    "test:integration": "npm run build:protocol && vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "format": "prettier --write \"apps/*/src/**/*.{ts,tsx,css}\" \"packages/*/src/**/*.ts\" \"tests/**/*.ts\" \"*.ts\"",
+    "test:production": "playwright test --config production.config.ts",
+    "test:benchmark": "playwright test --config benchmark.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24",
+    "@types/supertest": "^7.2.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "@eslint/js": "^10.0.1",
+    "typescript-eslint": "^8.79.0",
+    "prettier": "^3.10.3",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.17",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2",
+    "jsqr": "^1.4.0",
+    "@ffmpeg-installer/ffmpeg": "^1.1.0"
+  }
+}

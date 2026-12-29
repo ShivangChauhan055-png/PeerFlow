@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: peerflow-signaling
+    runtime: node
+    plan: free
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev && npm run build:signaling
+    startCommand: npm run start:signaling
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: '24.24.0'
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: PUBLIC_WEB_URL
+        sync: false
+      - key: STUN_URLS
+        sync: false
+      - key: TRUST_ONE_PROXY
+        value: 'false'
